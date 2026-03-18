@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Point Six</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Lexend+Mega:wght@800&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            *,
+            *::before,
+            *::after {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            :root {
+                --pink: #f9a8d4;
+                --green: #86efac;
+                --yellow: #fde68a;
+                --dark: #1c1c1c;
+                --white: #fefefe;
+            }
+            html,
+            body {
+                min-height: 100vh;
+                background: var(--white);
+                font-family: "Space Mono", monospace;
+            }
+
+            /* TICKER TAPE TOP */
+            .ticker {
+                background: var(--dark);
+                color: var(--pink);
+                padding: 10px 0;
+                overflow: hidden;
+                white-space: nowrap;
+                border-bottom: 3px solid var(--dark);
+            }
+            .ticker-inner {
+                display: inline-block;
+                animation: ticker 18s linear infinite;
+                font-size: 0.72rem;
+                letter-spacing: 0.15em;
+            }
+            .ticker-inner span {
+                margin: 0 32px;
+            }
+            .star {
+                color: var(--yellow);
+            }
+
+            /* MAIN GRID */
+            .page {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                min-height: calc(100vh - 43px);
+                border-bottom: 3px solid var(--dark);
+            }
+
+            /* LEFT: stacked content */
+            .left {
+                display: flex;
+                flex-direction: column;
+                border-right: 3px solid var(--dark);
+            }
+
+            .top-block {
+                background: var(--pink);
+                padding: 40px 36px 36px;
+                border-bottom: 3px solid var(--dark);
+                flex: 0;
+            }
+
+            .band-label {
+                font-size: 0.65rem;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: rgba(28, 28, 28, 0.55);
+                margin-bottom: 8px;
+            }
+
+            .band-name {
+                font-family: "Lexend Mega", sans-serif;
+                font-size: clamp(3.2rem, 5vw, 5.5rem);
+                font-weight: 800;
+                line-height: 0.9;
+                color: var(--dark);
+                letter-spacing: -0.03em;
+            }
+            .band-name .dot {
+                color: #e11d48;
+            }
+
+            .mid-block {
+                background: var(--white);
+                padding: 32px 36px;
+                border-bottom: 3px solid var(--dark);
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .tagline {
+                font-size: 0.85rem;
+                line-height: 1.8;
+                color: var(--dark);
+                font-style: italic;
+            }
+
+            .tag-chips {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .chip {
+                font-size: 0.65rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                font-weight: 700;
+                border: 2px solid var(--dark);
+                padding: 5px 12px;
+                background: var(--yellow);
+            }
+            .chip.green {
+                background: var(--green);
+            }
+
+            .bot-block {
+                background: var(--yellow);
+                padding: 28px 36px;
+            }
+
+            .insta-link {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                text-decoration: none;
+                color: var(--dark);
+                transition: all 0.2s;
+            }
+            .insta-link:hover {
+                gap: 22px;
+            }
+
+            .insta-icon-box {
+                width: 48px;
+                height: 48px;
+                border: 2px solid var(--dark);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: white;
+                flex-shrink: 0;
+            }
+            .insta-icon-box svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .insta-text {
+            }
+            .insta-label {
+                font-size: 0.6rem;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                color: rgba(28, 28, 28, 0.55);
+                margin-bottom: 2px;
+            }
+            .insta-handle-text {
+                font-size: 0.95rem;
+                font-weight: 700;
+                letter-spacing: 0.04em;
+            }
+
+            /* RIGHT: photo */
+            .right {
+                position: relative;
+                overflow: hidden;
+            }
+            .right img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center top;
+                display: block;
+            }
+
+            /* Domain sticker */
+            .sticker {
+                position: absolute;
+                top: 24px;
+                left: 24px;
+                background: var(--yellow);
+                border: 3px solid var(--dark);
+                padding: 10px 16px;
+                font-size: 0.7rem;
+                font-weight: 700;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                transform: rotate(-2deg);
+                box-shadow: 3px 3px 0 var(--dark);
+            }
+
+            /* Noise overlay for texture */
+            .right::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+                pointer-events: none;
+                mix-blend-mode: multiply;
+            }
+
+            @keyframes ticker {
+                0% {
+                    transform: translateX(0);
+                }
+                100% {
+                    transform: translateX(-50%);
+                }
+            }
+
+            @media (max-width: 680px) {
+                .page {
+                    grid-template-columns: 1fr;
+                }
+                .right {
+                    height: 65vw;
+                    border-bottom: 3px solid var(--dark);
+                    order: -1;
+                }
+                .band-name {
+                    font-size: clamp(3rem, 12vw, 4rem);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="ticker">
+            <div class="ticker-inner">
+                <span>POINT SIX</span><span class="star">★</span>
+                <span>pointsix.band</span><span class="star">★</span>
+                <span>@_point_six</span><span class="star">★</span>
+                <span>NEW MUSIC</span><span class="star">★</span>
+                <span>POINT SIX</span><span class="star">★</span>
+                <span>pointsix.band</span><span class="star">★</span>
+                <span>@_point_six</span><span class="star">★</span>
+                <span>NEW MUSIC</span><span class="star">★</span>
+                <span>POINT SIX</span><span class="star">★</span>
+                <span>pointsix.band</span><span class="star">★</span>
+                <span>@_point_six</span><span class="star">★</span>
+                <span>NEW MUSIC</span><span class="star">★</span>
+            </div>
+        </div>
+
+        <div class="page">
+            <div class="left">
+                <div class="top-block">
+                    <div class="band-label">The band —</div>
+                    <div class="band-name">
+                        POINT<span class="dot">.</span><br />SIX
+                    </div>
+                </div>
+                <div class="mid-block">
+                    <div class="tagline">
+                        "acoustic. original.<br />
+                        just getting started."
+                    </div>
+                    <div class="tag-chips">
+                        <div class="chip">Guitar</div>
+                        <div class="chip">Vocals</div>
+                    </div>
+                </div>
+                <div class="bot-block">
+                    <a
+                        class="insta-link"
+                        href="https://instagram.com/_point_six"
+                        target="_blank"
+                    >
+                        <div class="insta-icon-box">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <rect
+                                    x="2"
+                                    y="2"
+                                    width="20"
+                                    height="20"
+                                    rx="5"
+                                />
+                                <circle cx="12" cy="12" r="4" />
+                                <circle
+                                    cx="17.5"
+                                    cy="6.5"
+                                    r="1.2"
+                                    fill="currentColor"
+                                    stroke="none"
+                                />
+                            </svg>
+                        </div>
+                        <div class="insta-text">
+                            <div class="insta-label">Find us on Instagram</div>
+                            <div class="insta-handle-text">@_point_six →</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="right">
+                <img src="IMG_7595.JPG" alt="Point Six" />
+                <div class="sticker">pointsix.band</div>
+            </div>
+        </div>
+    </body>
+</html>
